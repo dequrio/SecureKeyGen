@@ -6,7 +6,7 @@
 
 ## Установка
 
-1. Скачай [ZIP этой ветки](https://github.com/tr0llik/SecureKeyGen/archive/refs/heads/feature/chrome-extension.zip) и распакуй в постоянную папку.
+1. Скачай [ZIP этой ветки](https://github.com/dequrio/SecureKeyGen/archive/refs/heads/feature/chrome-extension.zip) и распакуй в постоянную папку.
 2. Открой `chrome://extensions`, включи режим разработчика и нажми «Загрузить распакованное расширение».
 3. Выбери **папку extension** с файлом manifest.json. Закрепи расширение на панели Chrome.
 
@@ -36,6 +36,12 @@ node tests/fill.mjs
 node tests/worker.mjs
 ```
 
-The generator tests check format invariants. UI, field and service worker tests use mocks. Live Chrome verification is pending. See [manual checklist](TESTING.md). Please report reproducible bugs in [Issues](https://github.com/tr0llik/SecureKeyGen/issues) without passwords, keys or personal data.
+The generator tests check format invariants. UI, field and service worker tests use mocks. Live Chrome verification is pending. See [manual checklist](TESTING.md). Please report reproducible bugs in [Issues](https://github.com/dequrio/SecureKeyGen/issues) without passwords, keys or personal data.
 
 [GPL-3.0](LICENSE) · tr0llik
+
+## Сборка расширения
+
+В [GitHub Actions](https://github.com/dequrio/SecureKeyGen/actions/workflows/chrome.yml) выбери успешный запуск нужной ветки. В разделе Artifacts скачай SecureKeyGen-<версия>.zip в течение 30 дней. Распакуй его и выбери саму распакованную папку в Chrome. В архиве сборки manifest.json находится в корне. Для архива исходников используй вложенную папку extension.
+
+Для локальной сборки после тестов запусти `python3 build.py` из корня проекта. Скрипт проверит состав файлов и создаст ZIP в папке dist.
