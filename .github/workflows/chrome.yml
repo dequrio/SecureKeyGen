@@ -38,6 +38,23 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
           python browser/check.py
+      - name: Check native Chrome menu on isolated desktop
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/pw/bin/activate"
+          sudo apt-get install -y xvfb xauth xdotool imagemagick tesseract-ocr tesseract-ocr-rus
+          url=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json | jq -er '.channels.Stable.downloads.chrome[] | select(.platform=="linux64") | .url')
+          [[ "$url" == https://storage.googleapis.com/chrome-for-testing-public/*/linux64/chrome-linux64.zip ]]
+          curl -fsSL "$url" -o "$RUNNER_TEMP/chrome.zip"
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+          export TEST_CHROME="$RUNNER_TEMP/chrome-linux64/chrome"
+          xvfb-run -a -s "-screen 0 1440x1100x24" python browser/menu.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: desktop-check
+          path: ui-check/*.png
+          retention-days: 7
       - uses: actions/upload-artifact@v7
         with:
           path: dist/*.zip
