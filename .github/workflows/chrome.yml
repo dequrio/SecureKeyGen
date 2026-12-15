@@ -31,6 +31,13 @@ jobs:
           set -euo pipefail
           python3 build.py
           sha256sum dist/*.zip | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test unpacked ZIP in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python browser/check.py
       - uses: actions/upload-artifact@v7
         with:
           path: dist/*.zip
