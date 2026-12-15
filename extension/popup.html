@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>SecureKeyGen</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="popup.mjs"></script></head>
+<body>
+<header><img width="30" height="30" src="48.png" alt="">SecureKeyGen <small>2.1</small></header>
+<main>
+<div class="row"><label for="password">Новый пароль</label><span id="bits" title="Оценка энтропии с учётом правил генерации"></span></div>
+<output id="password" dir="ltr"></output>
+<div class="row"><button id="copy" aria-live="polite"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4Q15 2 13 2H5Q2 2 2 5V13Q2 15 5 15"/></svg><span>Скопировать</span></button>
+<button id="new" title="Другой пароль" aria-label="Другой пароль"><svg viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-17-2M3 14a9 9 0 0 0 17 2"/></svg></button></div>
+</main>
+<section><div class="row"><label for="format">Группы × длина</label><select id="format"></select></div>
+<div class="row"><label for="sep">Разделитель</label><select id="sep"></select></div></section>
+<p>Одна заглавная буква и одна цифра в разных группах. Буквы не повторяются.</p><p class="tip">На сайте нажми правой кнопкой на пустое поле пароля и выбери SecureKeyGen. Для повтора используй Ctrl+V.</p>
+<footer><i></i>Локально · без истории</footer>
+</body></html>
