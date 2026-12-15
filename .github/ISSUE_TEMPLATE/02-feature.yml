@@ -1,0 +1,25 @@
+name: Предложение для SecureKeyGen
+description: Описать задачу и предложить улучшение
+title: "[Идея] "
+body:
+  - type: markdown
+    attributes:
+      value: Обращение публичное. Используй вымышленные примеры без паролей и личных данных.
+  - type: textarea
+    id: need
+    attributes:
+      label: Какую задачу сейчас трудно решить?
+      placeholder: Сайт требует две цифры, а генератор добавляет одну.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Как должно работать улучшение?
+      description: Опиши, что пользователь сделает и какой результат увидит.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Как ты решаешь задачу сейчас?

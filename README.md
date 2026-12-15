@@ -1,47 +1,49 @@
-# SecureKeyGen · Chrome 2.1.0
+<div align="center">
+  <img src="extension/128.png" width="84" alt="SecureKeyGen">
+  <h1>SecureKeyGen</h1>
+  <p>Локальный генератор паролей для Chrome · Local password generator for Chrome</p>
+  <a href="https://github.com/dequrio/SecureKeyGen/actions/workflows/chrome.yml?query=branch%3Afeature%2Fchrome-extension"><img alt="Chrome CI" src="https://github.com/dequrio/SecureKeyGen/actions/workflows/chrome.yml/badge.svg?branch=feature%2Fchrome-extension"></a>
+  <a href="CHANGELOG.md"><img alt="Preview 2.1.0" src="https://img.shields.io/badge/preview-2.1.0-60EAC2"></a>
+  <a href="LICENSE"><img alt="GPL 3.0" src="https://img.shields.io/badge/license-GPL--3.0-52637A"></a>
+  <p><a href="#english">English</a> · <a href="TESTING.md">Проверка в Chrome</a> · <a href="CONTRIBUTING.md">Участие</a> · <a href="SECURITY.md">Безопасность</a></p>
+</div>
 
-**Предварительная версия для тестирования** · [English](#english) · [Проверка в Chrome](TESTING.md)
+SecureKeyGen создаёт пароль на устройстве. По умолчанию это три группы по шесть знаков с дефисами. Одна заглавная буква и одна цифра всегда находятся в разных группах. Буквы не повторяются даже при смене регистра.
 
-Генератор групповых паролей для Chrome. По умолчанию это три группы по шесть знаков с дефисами. Одна цифра и одна заглавная буква попадают в разные группы. Буквы не повторяются даже при смене регистра. Доступны шесть форматов и пять вариантов разделителя, включая отсутствие разделителя.
+**Версия для тестирования.** Проверки генератора и имитации браузерных действий автоматизированы. Проверка в самом Chrome ещё не завершена. Старый файл `password_generator.py` использует модуль `random`. Не используй его для настоящих паролей. Расширение работает отдельно через Web Crypto.
 
 ## Установка
 
-1. Скачай [ZIP этой ветки](https://github.com/dequrio/SecureKeyGen/archive/refs/heads/feature/chrome-extension.zip) и распакуй в постоянную папку.
+1. [Скачай исходники расширения](https://github.com/dequrio/SecureKeyGen/archive/refs/heads/feature/chrome-extension.zip) и распакуй в постоянную папку.
 2. Открой `chrome://extensions`, включи режим разработчика и нажми «Загрузить распакованное расширение».
-3. Выбери **папку extension** с файлом manifest.json. Закрепи расширение на панели Chrome.
+3. Выбери папку **extension** с файлом `manifest.json`. Закрепи значок ключа на панели Chrome.
 
-Открой окно расширения, выбери формат и скопируй пароль. При следующем открытии появится новый. На доверенной странице HTTPS можно щёлкнуть внутри пустого поля нового пароля и правой кнопкой вызвать команду SecureKeyGen. Для подтверждения используй Ctrl+V. Повторный запуск создаёт другой пароль. При появлении знака ! наведи курсор на значок расширения. Если сайт блокирует вставку, используй окно расширения.
+Если скачал готовый ZIP из раздела **Artifacts** успешной [сборки GitHub Actions](https://github.com/dequrio/SecureKeyGen/actions/workflows/chrome.yml), выбери саму распакованную папку. В такой сборке манифест лежит в корне. Архивы хранятся 30 дней.
 
-## Данные и разрешения
+## Как пользоваться
 
-- Генерация происходит локально через Web Crypto. Оценка в битах равна округлённому вниз логарифму по основанию 2 числа возможных результатов при известных настройках.
-- storage сохраняет два индекса настроек. Расширение не ведёт историю паролей, не читает буфер обмена и не отправляет сетевые запросы.
-- contextMenus добавляет команду для редактируемых полей. activeTab и scripting позволяют по команде проверить активное поле и вставить пароль. Постоянного доступа к сайтам нет.
-- Сайт может прочитать вставленный пароль. Системная история буфера обмена может сохранить его. Сохрани пароль в менеджере до закрытия окна и очисти буфер при необходимости.
+| Задача | Действие |
+| --- | --- |
+| Создать пароль | Нажми на ключ, выбери один из шести форматов и пяти вариантов разделителя. Нажми «Скопировать». |
+| Заполнить поле | На доверенной странице HTTPS установи курсор в пустое поле нового пароля. Нажми правой кнопкой и выбери SecureKeyGen. |
+| Подтвердить пароль | Нажми Ctrl+V или ⌘V. Повторный запуск генератора создаст другой пароль. |
+| Разобраться со значком ! | Наведи мышь на ключ и прочитай подсказку. Если сайт блокирует команду, скопируй пароль из окна расширения. |
+
+Сохрани пароль в менеджере паролей. При открытии окна создаётся новый пароль. Сайт видит вставленное значение, а история буфера обмена операционной системы может сохранить копию.
+
+## Что доступно расширению
+
+- `storage` хранит настройки формата и разделителя. Истории паролей нет.
+- `contextMenus` добавляет команду для редактируемых полей. Тип активного поля проверяется после выбора команды.
+- `activeTab` и `scripting` дают временный доступ для заполнения поля по твоей команде. Расширение не запрашивает постоянного доступа ко всем сайтам.
+- Генератор использует Web Crypto. Оценка в битах равна округлённому вниз двоичному логарифму числа возможных результатов при известных настройках. Расширение не читает буфер обмена и не отправляет сетевые запросы.
 
 ## English
 
-SecureKeyGen is a local grouped password generator for Chrome. This preview uses Web Crypto and rejection sampling. Extract this branch, enable Developer mode at chrome://extensions and load the **extension** directory. Open the toolbar popup to generate and copy a password. On trusted HTTPS pages, focus an empty new password field and select SecureKeyGen from its context menu to generate, copy and fill. Paste to confirm. The site can read the inserted value and clipboard history may retain it. Save passwords in a password manager.
+SecureKeyGen generates passwords locally with Web Crypto. The default has three groups of six characters, with a single digit and uppercase letter in different groups. Letters never repeat, ignoring case. This preview has automated checks and simulated browser tests. Live Chrome verification is pending.
 
-The extension stores only format and separator preferences. No telemetry or persistent site access. The legacy Python script in the repository root uses the standard random module and should not be used for real credentials. It is separate from the extension.
+[Download the source ZIP](https://github.com/dequrio/SecureKeyGen/archive/refs/heads/feature/chrome-extension.zip), extract it, enable Developer mode at `chrome://extensions` and load the **extension** folder. For a build from Actions, load the extracted folder containing `manifest.json` directly.
 
-## Tests and feedback
+Open the toolbar popup to generate and copy a password. On trusted HTTPS pages, focus an empty new password field and select SecureKeyGen from its context menu. Paste to confirm. Save the result in a password manager before closing the popup. The site can read inserted values and clipboard history may retain copies.
 
-Node.js 24, no installation step. Run from the repository root.
-
-```sh
-node tests/check.mjs
-node tests/popup.mjs
-node tests/fill.mjs
-node tests/worker.mjs
-```
-
-The generator tests check format invariants. UI, field and service worker tests use mocks. Live Chrome verification is pending. See [manual checklist](TESTING.md). Please report reproducible bugs in [Issues](https://github.com/dequrio/SecureKeyGen/issues) without passwords, keys or personal data.
-
-[GPL-3.0](LICENSE) · tr0llik
-
-## Сборка расширения
-
-В [GitHub Actions](https://github.com/dequrio/SecureKeyGen/actions/workflows/chrome.yml) выбери успешный запуск нужной ветки. В разделе Artifacts скачай SecureKeyGen-<версия>.zip в течение 30 дней. Распакуй его и выбери саму распакованную папку в Chrome. В архиве сборки manifest.json находится в корне. Для архива исходников используй вложенную папку extension.
-
-Для локальной сборки после тестов запусти `python3 build.py` из корня проекта. Скрипт проверит состав файлов и создаст ZIP в папке dist.
+Only preferences are stored. No telemetry or persistent site access. Avoid the separate legacy Python script for real credentials. See [testing and contributions](CONTRIBUTING.md), [security reporting](SECURITY.md) and [GPL-3.0](LICENSE).

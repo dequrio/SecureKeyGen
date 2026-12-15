@@ -1,0 +1,36 @@
+name: Ошибка в расширении
+description: Сообщить о воспроизводимой проблеме с генерацией, установкой или интерфейсом
+title: "[Ошибка] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Обращение публичное. Не вставляй пароли, личные данные и адреса приватных страниц.
+        О возможной уязвимости сообщи по [инструкции](https://github.com/dequrio/SecureKeyGen/blob/feature/chrome-extension/SECURITY.md).
+  - type: input
+    id: environment
+    attributes:
+      label: Версии расширения, Chrome и операционной системы
+      placeholder: SecureKeyGen 2.1.0, Chrome …, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить ошибку?
+      description: Укажи способ установки, формат и последовательность действий.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что должно было произойти?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что произошло на самом деле?
+      description: Если на значке появился восклицательный знак, укажи текст подсказки.
+    validations:
+      required: true
