@@ -15,14 +15,18 @@ export async function fill(password, expectedUrl) {
   }
   const input=target();
   if(!input) return 'Выбери пустое активное поле нового пароля на странице HTTPS.';
-  if((input.maxLength>=0 && password.length>input.maxLength) || password.length<input.minLength)
+  function lengthAllowed(){
+    return (input.maxLength<0 || password.length<=input.maxLength) &&
+      password.length>=input.minLength;
+  }
+  if(!lengthAllowed())
     return 'Длина пароля не подходит. Измени формат в SecureKeyGen.';
   try {
     await navigator.clipboard.writeText(password);
   } catch {
     return 'Копирование запрещено. Открой SecureKeyGen на панели Chrome и скопируй пароль вручную.';
   }
-  if(target()!==input) return 'Поле изменилось. Пароль только скопирован.';
+  if(target()!==input || !lengthAllowed()) return 'Поле изменилось. Пароль только скопирован.';
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,password);
   input.dispatchEvent(new Event('input',{bubbles:true,composed:true}));
   input.dispatchEvent(new Event('change',{bubbles:true}));

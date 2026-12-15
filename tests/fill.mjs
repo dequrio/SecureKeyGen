@@ -31,8 +31,15 @@ assert.ok(await fill('sample',url));
 assert.equal(el.value,'');
 assert.equal(doc.activeElement.value,'');
 doc.activeElement=el;
+for(const patch of [{maxLength:3},{minLength:10}]){
+ navigator.clipboard.writeText=async()=>Object.assign(el,patch);
+ assert.ok(await fill('sample',url));
+ assert.equal(el.value,'');
+ assert.deepEqual(el.events,[]);
+ el.maxLength=el.minLength=-1;
+}
 navigator.clipboard.writeText=async v=>assert.equal(v,'sample');
 assert.equal(await fill('sample',url),'');
 assert.equal(el.value,'sample');
 assert.deepEqual(el.events,['input','change']);
-console.log('12 mock fill tests OK');
+console.log('14 mock fill tests OK');
